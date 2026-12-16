@@ -14,6 +14,13 @@ from lettering import lettering
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 EYES_SHA = "37a2e3054387df3c76a7417cbfd199b963ac7f2b81a2957dca46a6f5a75e54e2"
 CANVAS = "#F8F4EA"
+# Both variants use the same 300 × 174 art. The SVG colour master embeds the
+# original. Use its lossless PNG export for editors without SVG filter support.
+LABELS = {
+    "red": ("#F3111F", "eyes.png", EYES_SHA),
+    "yellow": ("#FFE48B", "eyes-yellow.png",
+               "3cef4df5f56500e0c7e0992714ab852b7a13fe61ac11eb54a6f51de1a9796cde"),
+}
 
 
 def n(x):
@@ -31,10 +38,10 @@ def svg(width, height, title, body, x=0, y=0):
             f'<title>{title}</title>\n{body}\n</svg>\n')
 
 
-def label(art, unfolded=False):
+def label(art, ground, unfolded=False):
     # Never stretch, crop, mirror or trace the incoming 300 x 174 logo.
     width, offsets = (62, (6, 31)) if unfolded else (25, (0,))
-    elements = [f'<rect width="{width}" height="26" fill="#F3111F"/>']
+    elements = [f'<rect width="{width}" height="26" fill="{ground}"/>']
     for x in offsets:
         elements.append(f'<image x="{x}" y="5.75" width="25" height="14.5" '
                         f'preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,{art}"/>')
@@ -163,9 +170,10 @@ def render(args):
         raise ValueError("Rain artwork outside the reserved space. Reduce --bird-scale or move --bird-y.")
     mascot = (ASSETS/"rain.svg").read_text(encoding="utf-8")
     mascot = mascot[mascot.index('<g id="rain-walk"'):mascot.rindex('</svg>')].strip()
-    eye_bytes = (ASSETS/"eyes.png").read_bytes()
-    if hashlib.sha256(eye_bytes).hexdigest() != EYES_SHA:
-        raise ValueError("Original eyes.png required. Restore it from the skill bundle.")
+    ground, artwork, expected = LABELS[args.label]
+    eye_bytes = (ASSETS/artwork).read_bytes()
+    if hashlib.sha256(eye_bytes).hexdigest() != expected:
+        raise ValueError(f"Restore {artwork} from the skill bundle.")
     eyes = base64.b64encode(eye_bytes).decode("ascii")
     # Fit the letters to the lower portion, independent of the sloping top.
     left = edge(rows,.78*h,1)[0]
@@ -182,7 +190,7 @@ def render(args):
             f'<path id="canvas" d="{path}" fill="{CANVAS}" stroke="#C8BBA7" stroke-width=".6"/>\n'
             f'<path id="hem" d="M{pt(edge(rows,hem,1)[0],hem)} H{n(edge(rows,hem)[0])}" '
             f'fill="none" stroke="#B8AB98" stroke-width=".45" stroke-dasharray="2 1.6"/>\n'
-            f'{art}\n<g id="woven-label" transform="{tag_tf}">{label(eyes)}</g>')
+            f'{art}\n<g id="woven-label" transform="{tag_tf}">{label(eyes,ground)}</g>')
     notes = ["Finished front only. No panel seam allowance, bleed or back print.",
              "Test edge-to-edge printing, folds and usable print area with the maker.",
              "RGB preview. Match physical ink and thread samples before production."]
@@ -195,11 +203,12 @@ def render(args):
                 anchor_order=["x_mm","y_mm","rotation_deg"], feet=bird_pos,
                 rain_scale=round(scale,8), tag_top=tag_pos, label_visible=[25,26],
                 label_flat=[62,26], label_fold_x=31, label_stitch_x=[6,56],
-                logo_size=[25,14.5], logo_sha256=EYES_SHA, notes=notes)
+                logo_size=[25,14.5], logo_sha256=expected, notes=notes)
+    spec.update(label_color=args.label, label_srgb=ground, label_asset=artwork)
     outputs = {
         "preview.svg": svg(w+57,h+drop+32,"Sterna · Assembly preview",body,-16,-drop-16),
         "print.svg": svg(w,h,"Sterna · Front artwork at trim size",defs+"\n"+art),
-        "label.svg": svg(62,26,"Sterna · Two faces before centre fold",label(eyes,True)),
+        "label.svg": svg(62,26,"Sterna · Two faces before centre fold",label(eyes,ground,True)),
         "spec.json": json.dumps(spec, ensure_ascii=False, indent=2)+"\n",
     }
     args.out.mkdir(parents=True,exist_ok=True)
@@ -220,6 +229,8 @@ def main():
         p.add_argument("--"+option,type=float,help=help_text+" (mm)")
     p.add_argument("--bird-scale",type=float,default=1,help="uniform motif multiplier")
     p.add_argument("--corner",choices=["square","round","bevel"])
+    p.add_argument("--label", choices=list(LABELS), default="red",
+                   help="woven ground only: red (original) or yellow (Sunshine Yellow)")
     p.add_argument("--profile",type=Path,help="custom panel JSON with [y, left, right] rows in mm")
     p.add_argument("--out",type=Path,required=True,help="new output directory")
     args = p.parse_args()
