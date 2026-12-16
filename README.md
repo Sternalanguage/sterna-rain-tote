@@ -28,6 +28,17 @@
 
 眼睛图案原封保留。单面外露 25 × 26，图案等比放至 25 × 14.5。展开宽 62、高 26，在中线对折，左右各留 6 缝份。织纹图只供看材质。
 
+## 可选阳光黄织唛
+
+<a href="assets/sunshine.png"><img src="assets/sunshine.png" width="62%" alt="阳光黄织唛的 AI 材质模拟"></a>
+<a href="examples/preview-yellow.svg"><img src="examples/preview-yellow.svg" width="25%" alt="阳光黄织唛整包预览"></a>
+
+[官网品牌指南](https://sternalanguage.com/brand)中的 Sunshine Yellow 为 **#FFE48B**。保留原版红标作为默认选项，任意包型都可添加 `--label yellow`。只换底色，眼睛、橙喙和袋面图案保持原样。黄色近景供看质感，打样请用展开稿并核对实物纱线。
+
+[黄标整包](examples/preview-yellow.svg) · [黄标双面展开](examples/label-yellow.svg) · [黄底眼睛 PNG](assets/eyes-yellow.png) · [颜色母稿 SVG](assets/eyes-yellow.svg)
+
+颜色母稿用 SVG 滤镜映射原图红底。为兼容制版软件，展开稿直接嵌入无损 PNG，无需滤镜。
+
 ## 在 Codex 中使用
 
 把解压后包含 `SKILL.md` 的目录命名为 `sterna-rain-tote`，放入用户主目录的 `.codex/skills/` 下。也可以直接用 Git 安装。两个方式任选其一，在新会话里使用。
@@ -46,6 +57,7 @@ git clone https://github.com/Sternalanguage/sterna-rain-tote.git "$HOME/.codex/s
 
 ```sh
 python scripts/render.py --out proof/original
+python scripts/render.py --label yellow --out proof/sunshine
 python scripts/render.py --width 410 --height 300 --corner round --cut 35 --out proof/wide
 python scripts/render.py --width 420 --bottom-width 300 --height 310 --corner square --out proof/taper
 python scripts/render.py --profile examples/profile.json --out proof/custom

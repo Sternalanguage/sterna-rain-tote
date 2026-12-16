@@ -10,7 +10,8 @@ description: Adapt the Sterna 小鸥「雨中漫步」HELLO canvas tote to a new
 ## 先看定稿
 
 - 打开 [正面上肩](assets/front.png) 核对构图，按需查看 [行走侧面](assets/campus.png) 和 [织纹特写](assets/weave.png)。均为模拟效果。尺寸看 [正面印花](examples/print.svg) 和 [定位数据](examples/spec.json)，图形由上肩定稿重绘。
-- 保留原色棉帆布、同色提带、亮蓝五个字母、红色伞面、深色手绘线和红色侧标。RGB 预览用蓝 #0075C9、伞红 #EF182B、线 #201C1B、织唛底红 #F3111F。米白来自布料，眼睛侧标用原图。
+- 保留原色棉帆布、同色提带、亮蓝五个字母、红色伞面和深色手绘线。RGB 预览用蓝 #0075C9、伞红 #EF182B、线 #201C1B。米白来自布料。
+- 织唛底色按[品牌指南](https://sternalanguage.com/brand)选择。默认沿用原版红标 Poppy Red #F3111F。指定黄标、阳光黄、浅黄或 Sunshine Yellow 时加 `--label yellow`，使用 #FFE48B。只切换织唛底色，保持眼睛、橙喙、位置和袋面不变。[看黄标整包](examples/preview-yellow.svg) · [看织唛近景](assets/sunshine.png)。两色均为屏幕参考，批量制作前核对纱线实样。
 - 读取客户版型，统一成毫米。区分袋口宽、可见正面高、底深、底部收窄、切角、提带、缝份、禁印区。优先使用工厂确认的**成品可见轮廓**。若只有照片，可做比例预览并标明假设。必要尺寸缺失时先做预览，再列出打样前需要确认的项。
 
 ## 生成
@@ -19,6 +20,7 @@ description: Adapt the Sterna 小鸥「雨中漫步」HELLO canvas tote to a new
 
 ```sh
 python scripts/render.py --out proof/original
+python scripts/render.py --label yellow --out proof/sunshine
 python scripts/render.py --width 330 --height 380 --depth 100 --corner bevel --cut 50 --out proof/book
 python scripts/render.py --width 410 --height 300 --corner round --cut 35 --out proof/wide
 python scripts/render.py --width 300 --height 300 --corner square --out proof/square
@@ -36,7 +38,7 @@ python scripts/render.py --profile examples/profile.json --out proof/custom
 1. 在矢量软件中按毫米建立正面可见轮廓。导入 [分层母稿](examples/print.svg)，复制后解除外层剪切蒙版，保留字母完整路径。图层名为 `letter-H`、`letter-E`、`letter-L1`、`letter-L2`、`letter-O`。
 2. 让 H 从左缝探出，E 抬高，第一只 L 切到底边，第二只 L 接近 O，O 掠过右下角。按字移动，保持笔画比例与倾角。原版相邻处可见约 2–4 mm 布色间隙，防止笔画粘连。横版加大字间距，窄版优先保住 E 和 O 的内白。用新轮廓裁切，检查折底后的形状。
 3. [红伞小鸥](assets/rain.svg) 是一个整体。以图内 (210,108) 为锚点，置于右缝约距顶 29% 高度处，脚底连线顺着局部缝线，头朝左。脚触缝、眼睛不被裁，保留短腿、细雨、长伞柄、大红伞。左上角留空，伞与 E、L、O 之间保留明确布色。优先换位置，其次等比缩放。若工艺禁印到边，提供内移预览并说明落脚变化。
-4. [眼睛原图](assets/eyes.png) 逐字节保留。只改织物质感。禁止重绘、调色、镜像、拉伸、裁切或居中校正瞳孔。高密哑光细纹织唛夹在右上侧缝，独立于袋面印花。单面露出 25 × 26，原图占 25 × 14.5，上下各补 5.75 同色红。展开 62 × 26，左右各 6 缝份，x=31 对折。以供应商织造精度和实样确认小瞳孔及橙色喙。
+4. 分别使用[红底原图](assets/eyes.png)或[黄底图](assets/eyes-yellow.png)，原样嵌入。禁止重绘、镜像、拉伸、裁切或居中校正瞳孔。高密哑光细纹织唛夹在右上侧缝，独立于袋面印花。单面露出 25 × 26，原图占 25 × 14.5，上下各补 5.75 同色底。展开 62 × 26，左右各 6 缝份，x=31 对折。以供应商织造精度和实样确认小瞳孔及橙色喙。
 5. 打开新生成的预览进行目视检查。检查袋口、提带、袋底折线、缝份和口袋遮挡，尤其是斜边及偏心轮廓。核对脚落点、雨线与车线、字母间隙、O 内孔和侧标。使用新版 `print.svg` 交叉检查裁切。必要时调整参数重出或手动改稿，说明人工变动。用 `python scripts/check.py proof/original` 检查指定输出目录的结构、尺寸和原标嵌入，替换为实际目录。省略目录时只测试预设案例。视觉审查另做。
 
 ## 交付
