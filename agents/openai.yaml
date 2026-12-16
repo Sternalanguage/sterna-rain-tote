@@ -1,0 +1,4 @@
+interface:
+  display_name: "小鸥 · 雨中漫步"
+  short_description: "将蓝色 HELLO、红伞小鸥和眼睛织唛适配不同帆布包型，导出可编辑图稿"
+  default_prompt: "使用 $sterna-rain-tote，把雨中漫步设计适配到我的包型，输出构图预览、分层印花和独立织唛。"
