@@ -1,0 +1,55 @@
+{
+  "units": "mm",
+  "panel_box": [
+    330,
+    380
+  ],
+  "opening": 330,
+  "depth": 100,
+  "corner": "bevel",
+  "corner_size": 50.0,
+  "panel_path": "M0 0 L330 0 L330 330 L280 380 H50 L0 330 Z",
+  "hem": 30,
+  "handle_drop": 215,
+  "strap_width": 22,
+  "handle_centers": 138.6,
+  "anchor_order": [
+    "x_mm",
+    "y_mm",
+    "rotation_deg"
+  ],
+  "feet": [
+    330.0,
+    110.2,
+    0
+  ],
+  "rain_scale": 0.58201058,
+  "tag_top": [
+    330.0,
+    30,
+    0
+  ],
+  "label_visible": [
+    25,
+    26
+  ],
+  "label_flat": [
+    62,
+    26
+  ],
+  "label_fold_x": 31,
+  "label_stitch_x": [
+    6,
+    56
+  ],
+  "logo_size": [
+    25,
+    14.5
+  ],
+  "logo_sha256": "37a2e3054387df3c76a7417cbfd199b963ac7f2b81a2957dca46a6f5a75e54e2",
+  "notes": [
+    "Finished front only. No panel seam allowance, bleed or back print.",
+    "Test edge-to-edge printing, folds and usable print area with the maker.",
+    "RGB preview. Match physical ink and thread samples before production."
+  ]
+}
